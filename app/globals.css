@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --primary:        #6366f1;
+    --accent:         #8b5cf6;
+    --bg-light:       #f9fafb;
+    --bg-dark:        #0f172a;
+    --card-dark:      #1e293b;
+    --text-light:     #111827;
+    --text-dark:      #f1f5f9;
+    --border-light:   #e5e7eb;
+    --border-dark:    #334155;
+    scroll-behavior: smooth;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    @apply font-body bg-gray-50 text-gray-900 dark:bg-dark-bg dark:text-slate-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,h2,h3,h4,h5,h6 { @apply font-heading font-semibold; }
+
+  ::selection { @apply bg-primary-200 text-primary-900; }
+  :focus-visible { @apply outline-none ring-2 ring-primary-500 ring-offset-2; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary-400 rounded-full; }
+}
+
+/* ─── Components ─────────────────────────────────────────────────────────── */
+@layer components {
+  /* Glass card */
+  .glass {
+    @apply bg-white/70 dark:bg-dark-card/70 backdrop-blur-xl border border-white/20 dark:border-dark-border/30;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    @apply bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 dark:from-dark-card dark:via-slate-700 dark:to-dark-card;
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent;
+  }
+
+  /* Card hover */
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover;
+  }
+
+  /* Tag pill */
+  .tag-pill {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium
+           bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300
+           border border-primary-100 dark:border-primary-800/30;
+  }
+}
+
+/* ─── TipTap Editor Styles ───────────────────────────────────────────────── */
+.ProseMirror {
+  @apply min-h-[300px] outline-none p-4 text-gray-900 dark:text-slate-100;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-gray-400 dark:text-slate-500 float-left h-0 pointer-events-none;
+}
+
+.ProseMirror h1 { @apply text-3xl font-bold mb-4 mt-6; }
+.ProseMirror h2 { @apply text-2xl font-bold mb-3 mt-5; }
+.ProseMirror h3 { @apply text-xl font-semibold mb-2 mt-4; }
+.ProseMirror p  { @apply mb-3 leading-7; }
+.ProseMirror ul { @apply list-disc pl-6 mb-3 space-y-1; }
+.ProseMirror ol { @apply list-decimal pl-6 mb-3 space-y-1; }
+.ProseMirror blockquote {
+  @apply border-l-4 border-primary-400 pl-4 italic text-gray-600 dark:text-gray-400 my-4;
+}
+.ProseMirror code {
+  @apply bg-gray-100 dark:bg-slate-800 rounded px-1 py-0.5 text-sm font-mono text-pink-600 dark:text-pink-400;
+}
+.ProseMirror pre {
+  @apply bg-gray-900 text-gray-100 rounded-xl p-4 my-4 overflow-x-auto;
+}
+.ProseMirror pre code { @apply bg-transparent text-inherit p-0; }
+.ProseMirror img { @apply rounded-xl max-w-full my-4 mx-auto; }
+.ProseMirror a  { @apply text-primary-600 dark:text-primary-400 underline hover:no-underline; }
+.ProseMirror hr { @apply border-gray-200 dark:border-dark-border my-6; }
+
+/* Tiptap selected node */
+.ProseMirror .ProseMirror-selectednode { @apply outline-2 outline-primary-500; }
+
+/* ─── Page transition wrapper ───────────────────────────────────────────── */
+.page-transition {
+  @apply animate-fade-in;
+}
